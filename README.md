@@ -1,5 +1,18 @@
 # momen
 
+## Чистая установка Tachyon 1.7.25
+
+OpenWrt от 24.10.1, Tachyon Core 0.5.0. Перед запуском положите на роутер
+`/tmp/subscription.url` и `/tmp/oxidns.url` с правами `0600`. Команда
+сверяет SHA-256 установщика, запускает проверку и готовит профиль для
+первого запуска через LuCI.
+
+```sh
+sh -c 'f=$(mktemp /tmp/momen-tachyon.XXXXXX) || exit 1; trap "rm -f \"$f\"" EXIT; wget -q -T 30 -O "$f" https://raw.githubusercontent.com/Konglomeratovich/momen/main/scripts/install-tachyon-clean.sh && printf "%s  %s\n" 40a93f8007ae3c7b4a326b0ccd4187b8f03decf01529bc247a4ef156dd86920c "$f" | sha256sum -c - && sh "$f" --plan && sh "$f" --prepare --subscription-file /tmp/subscription.url --oxidns-file /tmp/oxidns.url'
+```
+
+[Подготовка файлов, списки DIRECT и VPN и проверка после запуска](docs/tachyon-clean-install.md).
+
 ## Gemini через Tailscale на Tachyon 1.7.11
 
 [Проверяемая инструкция](docs/tachyon-tailscale-gemini.md): userspace Tailscale

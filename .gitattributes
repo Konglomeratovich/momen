@@ -1,0 +1,2 @@
+scripts/install-tachyon-clean.sh text eol=lf
+assets/tachyon-*.lst text eol=lf
